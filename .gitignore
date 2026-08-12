@@ -1,0 +1,32 @@
+# Unity
+unity/**/Library/
+unity/**/Temp/
+unity/**/Obj/
+unity/**/Build/
+unity/**/Builds/
+unity/**/Logs/
+unity/**/UserSettings/
+unity/**/MemoryCaptures/
+unity/**/*.csproj
+unity/**/*.sln
+unity/**/*.user
+unity/**/*.unityproj
+unity/**/sysinfo.txt
+unity/**/crashlytics-build.txt
+
+# Python
+agents/**/__pycache__/
+agents/**/*.pyc
+agents/**/.venv/
+agents/**/*.egg-info/
+agents/**/.pytest_cache/
+agents/**/.mypy_cache/
+
+# Captured data — large, device-specific, never belongs in git
+captures/
+*.mp4
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db

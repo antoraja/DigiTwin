@@ -1,0 +1,12 @@
+{
+  "_comment": "Merge the entries below into your actual Unity project's Packages/manifest.json — this file on its own is not a full project manifest. Meta XR SDK packages are typically added via the Meta XR All-in-One SDK from the Asset Store or Package Manager UI rather than hand-edited here; versions below are a starting point, verify against Meta's current docs.",
+  "dependencies": {
+    "com.meta.xr.sdk.core": "76.0.0",
+    "com.meta.xr.sdk.interaction": "76.0.0",
+    "com.unity.xr.management": "4.4.0",
+    "com.unity.xr.oculus": "4.3.0",
+    "com.unity.textmeshpro": "3.0.6",
+    "com.unity.render-pipelines.universal": "17.0.3",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

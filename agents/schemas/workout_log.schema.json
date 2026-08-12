@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/workout_log.schema.json",
+  "title": "WorkoutLog",
+  "description": "PLACEHOLDER — input format for how workout data reaches the avatar-update pipeline (Phase 4) is not decided (manual entry? synced from a fitness tracker/app? which one?). Illustrative shape only.",
+  "type": "object",
+  "required": ["log_id", "started_at", "activity_type"],
+  "properties": {
+    "log_id": { "type": "string" },
+    "started_at": { "type": "string", "format": "date-time" },
+    "duration_minutes": { "type": "number", "minimum": 0 },
+    "activity_type": { "type": "string", "description": "e.g. 'strength', 'run', 'yoga'. No fixed vocabulary yet." },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

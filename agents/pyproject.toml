@@ -1,0 +1,9 @@
+[project]
+name = "digitwin-agents"
+version = "0.0.1"
+description = "Skeleton for the DigiTwin multi-agent backend — interfaces only, no logic yet."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

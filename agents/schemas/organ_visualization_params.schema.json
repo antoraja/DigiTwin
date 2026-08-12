@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/organ_visualization_params.schema.json",
+  "title": "OrganVisualizationParams",
+  "description": "PLACEHOLDER — Health Interpreter agent's output, consumed by the Render agent. Explicitly visual/explainable parameters, never a diagnosis or risk score — see health_interpreter_agent.py docstring. Not implemented; shape will firm up once health_report.schema.json is based on a real report format.",
+  "type": "object",
+  "required": ["source_report_id", "organs"],
+  "properties": {
+    "source_report_id": { "type": "string", "description": "Ties back to HealthReport.report_id this was derived from." },
+    "organs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["organ", "parameter", "value"],
+        "properties": {
+          "organ": { "type": "string", "description": "e.g. 'liver', 'heart'. No fixed vocabulary yet." },
+          "parameter": { "type": "string", "description": "e.g. 'appearance_normal', 'highlight_intensity'. Purely visual, never a clinical label." },
+          "value": { "description": "Number or string depending on parameter — intentionally loose until real params are defined." },
+          "derived_from_value": { "type": "string", "description": "Name of the HealthReport value this was derived from, for explainability/traceability." },
+          "explanation": { "type": "string", "description": "Plain-language, non-diagnostic explanation shown to the user, e.g. 'within your report's own reference range'." }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

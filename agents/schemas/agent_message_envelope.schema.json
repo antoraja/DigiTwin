@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/agent_message_envelope.schema.json",
+  "title": "AgentMessageEnvelope",
+  "description": "Transport-agnostic envelope every DigiTwin agent message uses, regardless of what payload it carries. Mirrors agents/src/digitwin_agents/base_agent.py:AgentMessage.",
+  "type": "object",
+  "required": ["message_id", "source_agent", "target_agent", "message_type", "payload", "timestamp"],
+  "properties": {
+    "message_id": { "type": "string", "description": "Unique ID for this message, e.g. a UUID." },
+    "source_agent": {
+      "type": "string",
+      "enum": ["orchestrator", "health_interpreter", "nutrition_analyst", "physiology", "render", "client"]
+    },
+    "target_agent": {
+      "type": "string",
+      "enum": ["orchestrator", "health_interpreter", "nutrition_analyst", "physiology", "render", "client"]
+    },
+    "message_type": {
+      "type": "string",
+      "description": "What kind of payload this carries, e.g. 'body_scan_result', 'health_report', 'organ_visualization_params'. Not yet an enforced enum — payload schemas are versioned independently."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Message-type-specific body — see the sibling *.schema.json files for concrete shapes."
+    },
+    "timestamp": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

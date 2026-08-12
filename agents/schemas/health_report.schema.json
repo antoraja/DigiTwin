@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/health_report.schema.json",
+  "title": "HealthReport",
+  "description": "PLACEHOLDER SHAPE — no real health-report export format has been provided yet (which lab/provider, PDF vs CSV vs API, which panels). This is an illustrative guess at a normalized shape so downstream schemas have something to reference; do not build real ingestion logic against this until a real sample report is available. See docs/phase1-status.md.",
+  "type": "object",
+  "required": ["report_id", "collected_at", "values"],
+  "properties": {
+    "report_id": { "type": "string" },
+    "collected_at": { "type": "string", "format": "date", "description": "Date the sample/measurement was taken, not when it was uploaded." },
+    "source": { "type": "string", "description": "e.g. lab name — free text placeholder, no fixed vocabulary yet." },
+    "values": {
+      "type": "array",
+      "description": "One entry per measured value (blood marker, vital, etc). Deliberately generic until a real report format narrows this down.",
+      "items": {
+        "type": "object",
+        "required": ["name", "value", "unit"],
+        "properties": {
+          "name": { "type": "string", "description": "e.g. 'LDL cholesterol', 'resting heart rate'. No fixed vocabulary yet." },
+          "value": { "type": "number" },
+          "unit": { "type": "string" },
+          "reference_range_low": { "type": "number" },
+          "reference_range_high": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/body_scan_result.schema.json",
+  "title": "BodyScanResult",
+  "description": "Output of the Phase 1 capture pipeline, once reconstruction (not yet built) has turned a capture session into a mesh. Fields under 'capture' are already real (mirror CaptureSessionMetadata.cs / transforms.json); fields under 'reconstruction' are placeholders for Phase 2 and will change once that pipeline exists.",
+  "type": "object",
+  "required": ["session_id", "capture"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "capture": {
+      "type": "object",
+      "description": "Mirrors unity/BodyTwinCapture session_metadata.json.",
+      "required": ["capture_mode", "frame_count", "started_at_utc", "ended_at_utc"],
+      "properties": {
+        "capture_mode": { "type": "string", "enum": ["OperatorWalk", "SubjectRotate"] },
+        "device_model": { "type": "string" },
+        "frame_count": { "type": "integer", "minimum": 0 },
+        "dropped_frame_count": { "type": "integer", "minimum": 0 },
+        "depth_captured": { "type": "boolean" },
+        "started_at_utc": { "type": "string", "format": "date-time" },
+        "ended_at_utc": { "type": "string", "format": "date-time" },
+        "transforms_json_path": {
+          "type": "string",
+          "description": "Path (relative to the pulled session folder) to the Nerfstudio-compatible transforms.json."
+        }
+      },
+      "additionalProperties": false
+    },
+    "reconstruction": {
+      "type": "object",
+      "description": "PLACEHOLDER — not produced by anything in this repo yet. Shape will change once Phase 2 (mesh reconstruction) exists.",
+      "properties": {
+        "mesh_path": { "type": "string" },
+        "reconstruction_method": { "type": "string", "description": "e.g. 'nerfstudio-splatfacto', 'colmap+poisson'." },
+        "reconstructed_at_utc": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

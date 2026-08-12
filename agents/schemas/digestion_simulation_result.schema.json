@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/digestion_simulation_result.schema.json",
+  "title": "DigestionSimulationResult",
+  "description": "PLACEHOLDER — output of the (not yet built) digestion timing simulation, driven by Nutrition Analyst + reference data from Physiology agent. Educational only, not medical. No cited transit-time reference data has been chosen yet — see physiology_agent.py.",
+  "type": "object",
+  "required": ["source_entry_id", "stages"],
+  "properties": {
+    "source_entry_id": { "type": "string", "description": "Ties back to NutritionInput.entry_id." },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "starts_minutes_after_intake", "duration_minutes"],
+        "properties": {
+          "stage": { "type": "string", "enum": ["mouth", "stomach", "small_intestine", "large_intestine"] },
+          "starts_minutes_after_intake": { "type": "number", "minimum": 0 },
+          "duration_minutes": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "disclaimer": {
+      "type": "string",
+      "const": "Educational simulation only, not medical advice. Individual digestion varies."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/body_age_score.schema.json",
+  "title": "BodyAgeScore",
+  "description": "PLACEHOLDER — composite 'body age' score, not yet implemented. No formula has been chosen or cited yet — see physiology_agent.py. Shape is a guess at 'overall score plus component breakdown' pending that decision.",
+  "type": "object",
+  "required": ["computed_at", "chronological_age_years", "estimated_body_age_years", "components"],
+  "properties": {
+    "computed_at": { "type": "string", "format": "date-time" },
+    "chronological_age_years": { "type": "number", "minimum": 0 },
+    "estimated_body_age_years": { "type": "number", "minimum": 0 },
+    "components": {
+      "type": "array",
+      "description": "Per-factor breakdown of what fed into the score (e.g. cardio fitness, body composition) — factor list undecided.",
+      "items": {
+        "type": "object",
+        "required": ["factor", "contribution"],
+        "properties": {
+          "factor": { "type": "string" },
+          "contribution": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "disclaimer": {
+      "type": "string",
+      "const": "Wellness estimate only, not a medical or diagnostic measurement."
+    }
+  },
+  "additionalProperties": false
+}

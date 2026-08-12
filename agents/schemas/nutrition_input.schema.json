@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/nutrition_input.schema.json",
+  "title": "NutritionInput",
+  "description": "PLACEHOLDER — input to the Nutrition Analyst agent. How food entries are captured (free text, barcode scan, structured picker) is undecided. Illustrative shape only.",
+  "type": "object",
+  "required": ["entry_id", "logged_at", "food_description"],
+  "properties": {
+    "entry_id": { "type": "string" },
+    "logged_at": { "type": "string", "format": "date-time" },
+    "food_description": { "type": "string", "description": "Free text for now, e.g. 'grilled chicken salad'." },
+    "estimated_portion_grams": { "type": "number", "minimum": 0 }
+  },
+  "additionalProperties": false
+}
