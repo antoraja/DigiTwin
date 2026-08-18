@@ -4,8 +4,9 @@
   "title": "BodyAgeScore",
   "description": "PLACEHOLDER — composite 'body age' score, not yet implemented. No formula has been chosen or cited yet — see physiology_agent.py. Shape is a guess at 'overall score plus component breakdown' pending that decision.",
   "type": "object",
-  "required": ["computed_at", "chronological_age_years", "estimated_body_age_years", "components"],
+  "required": ["user_id", "computed_at", "chronological_age_years", "estimated_body_age_years", "components"],
   "properties": {
+    "user_id": { "type": "string", "description": "Owning user — see user.schema.json." },
     "computed_at": { "type": "string", "format": "date-time" },
     "chronological_age_years": { "type": "number", "minimum": 0 },
     "estimated_body_age_years": { "type": "number", "minimum": 0 },

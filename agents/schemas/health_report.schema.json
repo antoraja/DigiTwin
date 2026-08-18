@@ -4,9 +4,10 @@
   "title": "HealthReport",
   "description": "PLACEHOLDER SHAPE — no real health-report export format has been provided yet (which lab/provider, PDF vs CSV vs API, which panels). This is an illustrative guess at a normalized shape so downstream schemas have something to reference; do not build real ingestion logic against this until a real sample report is available. See docs/phase1-status.md.",
   "type": "object",
-  "required": ["report_id", "collected_at", "values"],
+  "required": ["report_id", "user_id", "collected_at", "values"],
   "properties": {
     "report_id": { "type": "string" },
+    "user_id": { "type": "string", "description": "Owning user — see user.schema.json. This is a multi-user data model." },
     "collected_at": { "type": "string", "format": "date", "description": "Date the sample/measurement was taken, not when it was uploaded." },
     "source": { "type": "string", "description": "e.g. lab name — free text placeholder, no fixed vocabulary yet." },
     "values": {

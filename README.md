@@ -6,8 +6,9 @@ See [`docs/architecture-vision.md`](docs/architecture-vision.md) for the full lo
 product vision — multi-agent backend, organ visualization, digestion simulation, body-age
 score, avatar evolution over time.
 
-**This repo currently implements Phase 1 only: body scanning capture.** Nothing beyond
-raw frame capture (no reconstruction, no avatar, no agents) is functional yet. See
+**This repo implements Phase 1 (body scanning capture) plus a functional multi-user data
+layer built ahead of the agents that will use it.** Reconstruction, the avatar, organ
+visualization, and all agent *logic* are not built yet. See
 [`docs/phase1-status.md`](docs/phase1-status.md) for exactly what's built, what's stubbed,
 and what hardware/data is still missing.
 
@@ -19,8 +20,12 @@ unity/BodyTwinCapture/    Unity/Quest 3 capture app — C# scripts + package man
                           (not a full checked-in Unity project — see its README)
 tools/adb/                Scripts for ADB-over-wifi frame pulling during capture
 tools/validate_session.py Sanity-checks a pulled capture session on the processing laptop
-agents/                   Skeleton for the future multi-agent backend (interfaces + JSON
-                          schemas only — no agent logic implemented yet)
+agents/src/digitwin_data/   Multi-user data layer — functional (users, health reports,
+                             meal logs w/ photo+video upload, digestion results, body-age
+                             scores). Tech-agnostic interfaces + a SQLAlchemy backend.
+agents/src/digitwin_agents/ Skeleton for the future multi-agent backend (interfaces
+                             only — no agent logic implemented yet)
+agents/schemas/              JSON Schema contracts shared by both of the above
 ```
 
 ## Phase 1 quickstart

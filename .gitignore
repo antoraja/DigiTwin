@@ -21,6 +21,8 @@ agents/**/.venv/
 agents/**/*.egg-info/
 agents/**/.pytest_cache/
 agents/**/.mypy_cache/
+agents/**/*.db
+agents/**/*.sqlite3
 
 # Captured data — large, device-specific, never belongs in git
 captures/

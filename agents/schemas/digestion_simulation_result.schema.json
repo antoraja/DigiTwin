@@ -4,9 +4,11 @@
   "title": "DigestionSimulationResult",
   "description": "PLACEHOLDER — output of the (not yet built) digestion timing simulation, driven by Nutrition Analyst + reference data from Physiology agent. Educational only, not medical. No cited transit-time reference data has been chosen yet — see physiology_agent.py.",
   "type": "object",
-  "required": ["source_entry_id", "stages"],
+  "required": ["result_id", "meal_log_id", "user_id", "stages"],
   "properties": {
-    "source_entry_id": { "type": "string", "description": "Ties back to NutritionInput.entry_id." },
+    "result_id": { "type": "string" },
+    "meal_log_id": { "type": "string", "description": "Ties back to MealLog.entry_id (meal_log.schema.json / nutrition_input.schema.json)." },
+    "user_id": { "type": "string", "description": "Owning user — see user.schema.json." },
     "stages": {
       "type": "array",
       "items": {
@@ -15,7 +17,12 @@
         "properties": {
           "stage": { "type": "string", "enum": ["mouth", "stomach", "small_intestine", "large_intestine"] },
           "starts_minutes_after_intake": { "type": "number", "minimum": 0 },
-          "duration_minutes": { "type": "number", "minimum": 0 }
+          "duration_minutes": { "type": "number", "minimum": 0 },
+          "organs_affected": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "e.g. ['stomach'], ['small_intestine', 'liver', 'pancreas']. No fixed vocabulary yet — drives which organs the Render agent highlights during this stage. Not implemented; see digitwin_agents/physiology_agent.py."
+          }
         },
         "additionalProperties": false
       }

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/key_parameter_reading.schema.json",
+  "title": "KeyParameterReading",
+  "description": "A single point-in-time reading of a baseline body parameter (weight, height, resting heart rate, ...). Mirrors digitwin_data.models.KeyParameterReading (implemented). Time-series by design — a user has many of these over time, not one fixed value; body-age and other formulas should read the latest reading for a given parameter_name, not assume a static profile field.",
+  "type": "object",
+  "required": ["reading_id", "user_id", "recorded_at", "parameter_name", "value", "unit"],
+  "properties": {
+    "reading_id": { "type": "string" },
+    "user_id": { "type": "string", "description": "Owning user — see user.schema.json." },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "parameter_name": {
+      "type": "string",
+      "description": "e.g. 'weight_kg', 'height_cm', 'resting_heart_rate_bpm'. No fixed vocabulary yet."
+    },
+    "value": { "type": "number" },
+    "unit": { "type": "string" }
+  },
+  "additionalProperties": false
+}

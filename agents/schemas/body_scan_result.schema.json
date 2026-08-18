@@ -4,9 +4,10 @@
   "title": "BodyScanResult",
   "description": "Output of the Phase 1 capture pipeline, once reconstruction (not yet built) has turned a capture session into a mesh. Fields under 'capture' are already real (mirror CaptureSessionMetadata.cs / transforms.json); fields under 'reconstruction' are placeholders for Phase 2 and will change once that pipeline exists.",
   "type": "object",
-  "required": ["session_id", "capture"],
+  "required": ["session_id", "user_id", "capture"],
   "properties": {
     "session_id": { "type": "string" },
+    "user_id": { "type": "string", "description": "Owning user — see user.schema.json." },
     "capture": {
       "type": "object",
       "description": "Mirrors unity/BodyTwinCapture session_metadata.json.",

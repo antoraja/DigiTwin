@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitwin.local/schemas/user.schema.json",
+  "title": "User",
+  "description": "A DigiTwin account. Mirrors digitwin_data.models.User (implemented). Every other entity in this schema set (health reports, meal logs, body scans, ...) hangs off a user_id — this is a multi-user data model from the start.",
+  "type": "object",
+  "required": ["user_id", "display_name"],
+  "properties": {
+    "user_id": { "type": "string" },
+    "display_name": { "type": "string" },
+    "email": { "type": "string", "format": "email" },
+    "date_of_birth": { "type": "string", "format": "date" },
+    "biological_sex": {
+      "type": "string",
+      "enum": ["female", "male", "unspecified"],
+      "default": "unspecified",
+      "description": "Used only where a formula (e.g. some body-age calculations) actually references it."
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

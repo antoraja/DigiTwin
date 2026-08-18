@@ -1,9 +1,15 @@
 [project]
 name = "digitwin-agents"
 version = "0.0.1"
-description = "Skeleton for the DigiTwin multi-agent backend — interfaces only, no logic yet."
+description = "DigiTwin multi-agent backend + data layer. Agent logic is still stubs; the data layer (digitwin_data) is functional."
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "sqlalchemy>=2.0",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg2-binary>=2.9"]
+mysql = ["pymysql>=1.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
